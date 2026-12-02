@@ -1,0 +1,28 @@
+
+name: merci_monitor
+description: Aplikasi staff monitoring nomor meja (BLE) dan okupansi meja (CCTV) Merci Cafe.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  provider: ^6.1.0
+  shared_preferences: ^2.3.3
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/merci_cafe.png"
+  min_sdk_android: 21
+
