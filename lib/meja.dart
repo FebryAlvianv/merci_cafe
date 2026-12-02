@@ -21,7 +21,7 @@ class _MejaState extends State<MejaTab> {
       SizedBox(
         height: 56,
         child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(12), children: [
-          for (final x in chips) Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(x), selected: f == x, selectedColor: karamel.withOpacity(.4), onSelected: (_) => setState(() => f = x))),
+          for (final x in chips) Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(x), selected: f == x, selectedColor: karamel.withValues(alpha: .4), onSelected: (_) => setState(() => f = x))),
         ]),
       ),
       Expanded(

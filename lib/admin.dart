@@ -50,7 +50,7 @@ class AdminTab extends StatelessWidget {
         if (s.repo is MockRepo)
           Container(
             width: double.infinity, margin: const EdgeInsets.fromLTRB(16, 12, 16, 0), padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: karamel.withOpacity(.2), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: karamel.withValues(alpha: .2), borderRadius: BorderRadius.circular(12)),
             child: const Text('Mode demo: perubahan hanya tersimpan di HP ini, bukan di database server. Keluar lalu masuk tanpa Mode demo (isi URL backend) untuk memakai database.', style: TextStyle(fontSize: 12)),
           ),
         const TabBar(labelColor: kopi, indicatorColor: kopi, tabs: [Tab(text: 'Reader'), Tab(text: 'Kamera & ROI'), Tab(text: 'Pengguna')]),
@@ -132,7 +132,7 @@ class _RoiPainter extends CustomPainter {
       if (p.length > 2) cv.drawPath(_path(p, s), Paint()..color = Colors.white54..style = PaintingStyle.stroke..strokeWidth = 1.5);
     }
     if (pts.length > 2) {
-      cv.drawPath(_path(pts, s), Paint()..color = karamel.withOpacity(.4));
+      cv.drawPath(_path(pts, s), Paint()..color = karamel.withValues(alpha: .4));
       cv.drawPath(_path(pts, s), Paint()..color = karamel..style = PaintingStyle.stroke..strokeWidth = 2);
     }
     for (final o in pts) {
@@ -163,7 +163,7 @@ class _RoiState extends State<RoiScreen> {
       appBar: AppBar(title: Text('ROI • ${widget.k.nama}')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         DropdownButtonFormField<String>(
-          value: id, decoration: const InputDecoration(labelText: 'Meja yang digambar'),
+          initialValue: id, decoration: const InputDecoration(labelText: 'Meja yang digambar'),
           items: [for (final e in meja) DropdownMenuItem(value: e.id, child: Text(e.nama))],
           onChanged: (v) => setState(() { id = v; pts = [...?s.roi[v]]; }),
         ),

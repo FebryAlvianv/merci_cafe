@@ -22,7 +22,7 @@ class Kartu extends StatelessWidget {
   @override
   Widget build(BuildContext c) => Container(
         margin: const EdgeInsets.only(bottom: 12),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: kopi.withOpacity(.08), blurRadius: 12, offset: const Offset(0, 4))]),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: kopi.withValues(alpha: .08), blurRadius: 12, offset: const Offset(0, 4))]),
         child: Material(color: Colors.transparent, child: InkWell(borderRadius: BorderRadius.circular(20), onTap: onTap, child: Padding(padding: padding, child: child))),
       );
 }
@@ -34,7 +34,7 @@ class Pil extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(color: c.withOpacity(.15), borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: c.withValues(alpha: .15), borderRadius: BorderRadius.circular(20)),
         child: Text(t, style: TextStyle(color: c, fontWeight: FontWeight.bold, fontSize: 12)),
       );
 }

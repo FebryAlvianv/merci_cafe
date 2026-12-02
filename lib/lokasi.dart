@@ -14,7 +14,7 @@ class NomorTile extends StatelessWidget {
         child: Row(children: [
           Container(
             width: 52, height: 52, alignment: Alignment.center,
-            decoration: BoxDecoration(color: e.tidakTerdeteksi ? Colors.grey.shade300 : karamel.withOpacity(.25), borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: e.tidakTerdeteksi ? Colors.grey.shade300 : karamel.withValues(alpha: .25), borderRadius: BorderRadius.circular(14)),
             child: Text(e.nomor, style: const TextStyle(fontWeight: FontWeight.bold, color: gelap)),
           ),
           const SizedBox(width: 12),
@@ -53,7 +53,7 @@ class _LokasiState extends State<LokasiTab> {
         if (hasil.isEmpty) const Padding(padding: EdgeInsets.all(32), child: Center(child: Text('Nomor tidak ditemukan'))),
         ...hasil.map((e) => NomorTile(e)),
       ] else ...[
-        Wrap(spacing: 8, children: [for (final x in floors) ChoiceChip(label: Text('Lantai $x'), selected: x == f, selectedColor: karamel.withOpacity(.4), onSelected: (_) => setState(() => lantai = x))]),
+        Wrap(spacing: 8, children: [for (final x in floors) ChoiceChip(label: Text('Lantai $x'), selected: x == f, selectedColor: karamel.withValues(alpha: .4), onSelected: (_) => setState(() => lantai = x))]),
         const SizedBox(height: 12),
         ...zona.entries.map((z) => Kartu(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -70,7 +70,7 @@ class _LokasiState extends State<LokasiTab> {
                       onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => DetailScreen(e))),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(color: e.tidakTerdeteksi ? Colors.grey.shade300 : karamel.withOpacity(.25), borderRadius: BorderRadius.circular(12)),
+                        decoration: BoxDecoration(color: e.tidakTerdeteksi ? Colors.grey.shade300 : karamel.withValues(alpha: .25), borderRadius: BorderRadius.circular(12)),
                         child: Text(e.nomor, style: const TextStyle(fontWeight: FontWeight.bold, color: gelap)),
                       ),
                     ),
