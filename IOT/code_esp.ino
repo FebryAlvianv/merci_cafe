@@ -10,7 +10,7 @@ const char* WIFI_SSID  = "john"; // Jangan pakai yang 5G
 const char* WIFI_PASS  = "12345677";                  // Kosongkan "" jika tanpa password
 
 // 2. Ganti dengan URL Railway lengkap dari teman Anda
-const char* SERVER_URL = "https://GANTI-DENGAN-DOMAIN-RAILWAY.up.railway.app/api/ble-scan";
+const char* SERVER_URL = "https://merci-cafe-backend-production.up.railway.app/api/ble-scan";
 
 // 3. Identitas papan (ubah sesuai masing-masing ESP32-C3)
 const char* ID_READER  = "L-LT1"; // L-LT1, R-LT1, L-LT2, R-LT2
