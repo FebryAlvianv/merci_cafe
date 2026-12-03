@@ -1,8 +1,10 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../models/iot_reading.dart';
+import '../../state.dart';
 import '../iot_receiver_service.dart';
 import '../../algorithms/strongest_rssi.dart';
 
@@ -16,8 +18,6 @@ class IotMonitoringScreen extends StatefulWidget {
 
 class _IotMonitoringScreenState
     extends State<IotMonitoringScreen> {
-  final IotReceiverService service = IotReceiverService();
-
   Timer? timer;
   bool loading = true;
   bool fetching = false;
@@ -45,6 +45,7 @@ class _IotMonitoringScreenState
     fetching = true;
 
     try {
+      final service = IotReceiverService(context.read<AppState>().repo);
       final data = await service.fetchReadings();
 
       if (!mounted) return;
@@ -227,9 +228,7 @@ class _IotMonitoringScreenState
                   Text(
                     'Total pembacaan: ${readings.length}',
                   ),
-                  const Text(
-                    'ESP32: L-LT1, R-LT1, L-LT2, R-LT2',
-                  ),
+                  Text('Reader: ${StrongestRssi.espNames.join(", ")}'),
                 ],
               ),
             ),
