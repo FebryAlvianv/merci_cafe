@@ -1,5 +1,5 @@
 #pragma once
 
-const char* WIFI_SSID = "NAMA_WIFI_2_4_GHZ";
-const char* WIFI_PASS = "PASSWORD_WIFI";
-const char* DEVICE_KEY = "DEVICE_KEY_DARI_RAILWAY";
+const char* WIFI_SSID = "john";
+const char* WIFI_PASS = "12345677";
+const char* DEVICE_KEY = "eg5rut2xsi9wxLzguMdxDs9zPnnLqijCWjmukyfYiOs";
