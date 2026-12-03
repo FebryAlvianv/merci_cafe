@@ -219,7 +219,10 @@ class _IotMonitoringScreenState
                   ),
                   const SizedBox(height: 12),
 
-                  ...StrongestRssi.bleNames.map(
+                  ...<String>{
+                    ...StrongestRssi.bleNames,
+                    ...strongest.keys,
+                  }.map(
                     (tag) => buildTagCard(tag),
                   ),
 

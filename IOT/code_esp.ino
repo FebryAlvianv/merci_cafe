@@ -4,12 +4,9 @@
 #include <BLEDevice.h>
 #include <BLEScan.h>
 #include <BLEAdvertisedDevice.h>
+#include "secrets.h"
 
-// 1. Pengaturan Wi-Fi 2.4 GHz (wajib ada akses internet)
-const char* WIFI_SSID  = "john"; // Jangan pakai yang 5G
-const char* WIFI_PASS  = "12345677";                  // Kosongkan "" jika tanpa password
-
-// 2. Ganti dengan URL Railway lengkap dari teman Anda
+// Gunakan Wi-Fi 2.4 GHz yang memiliki akses internet.
 const char* SERVER_URL = "https://merci-cafe-backend-production.up.railway.app/api/ble-scan";
 
 // 3. Identitas papan (ubah sesuai masing-masing ESP32-C3)
@@ -48,6 +45,7 @@ void kirimKeServer(String nomorMeja, int rataRssi, int sampel) {
 
   if (http.begin(client, SERVER_URL)) {
     http.addHeader("Content-Type", "application/json");
+    http.addHeader("X-API-Key", DEVICE_KEY);
 
     String payload = "{\"nomor\":\"" + nomorMeja + "\","
                      "\"id_reader\":\"" + String(ID_READER) + "\","
