@@ -10,12 +10,13 @@ class IotReceiverService {
     final lokasi = await repo.lokasi();
     return [
       for (final e in lokasi)
-        IotReading(
-          espName: e.readerId,
-          bleName: e.nomor,
-          rssi: e.rssi,
-          timestamp: e.diperbarui,
-        ),
+        if (!e.tidakTerdeteksi)
+          IotReading(
+            espName: e.readerId,
+            bleName: e.nomor,
+            rssi: e.rssi,
+            timestamp: e.diperbarui,
+          ),
     ];
   }
 }

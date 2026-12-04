@@ -60,7 +60,12 @@ class _IotMonitoringScreenState
     } catch (e) {
       if (!mounted) return;
 
+      final now = DateTime.now();
       setState(() {
+        readings = readings
+            .where((reading) => StrongestRssi.isFresh(reading, now: now))
+            .toList();
+        strongest = StrongestRssi.calculate(readings, now: now);
         error = e.toString();
         loading = false;
       });
@@ -192,6 +197,12 @@ class _IotMonitoringScreenState
                             error == null
                                 ? 'Koneksi server aktif'
                                 : 'Koneksi server bermasalah',
+                          ),
+
+                          Text(
+                            strongest.isEmpty
+                                ? 'Tidak ada pembacaan BLE dalam 60 detik terakhir'
+                                : 'Pembacaan BLE terbaru: ${strongest.length} tag',
                           ),
                           if (lastUpdated != null)
                             Text(
