@@ -11,6 +11,20 @@ class LokasiNomor {
       nomor: j['nomor'], readerId: j['id_reader'] ?? '', zona: j['zona'], lantai: j['lantai'], rssi: j['rssi'], diperbarui: _t(j['diperbarui_pada']));
   /// Aturan 4.1 poin 8: tidak terdengar > 60 detik = tidak terdeteksi (lokasi terakhir tetap ditampilkan).
   bool get tidakTerdeteksi => DateTime.now().difference(diperbarui).inSeconds > 60;
+
+  int get lantaiEfektif {
+    final reader = readerId.toUpperCase().replaceAll('_', '-');
+    if (reader.startsWith('R-') ||
+        reader.startsWith('RLT') ||
+        reader.startsWith('RT')) {
+      return 1;
+    }
+    if (reader.startsWith('L-') ||
+        reader.startsWith('LLT')) {
+      return 2;
+    }
+    return lantai;
+  }
 }
 
 class RiwayatLokasi {

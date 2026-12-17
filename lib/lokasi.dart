@@ -19,7 +19,7 @@ class NomorTile extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Lantai ${e.lantai} • ${e.zona}', style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text('Lantai ${e.lantaiEfektif} • ${e.zona}', style: const TextStyle(fontWeight: FontWeight.w600)),
             Text(e.tidakTerdeteksi ? 'Terakhir terlihat ${jam(e.diperbarui)}' : 'Sinyal ${kualitas(e.rssi)} • ${lama(e.diperbarui)} lalu', style: const TextStyle(color: Colors.grey, fontSize: 12)),
           ])),
           if (e.tidakTerdeteksi) const Pil('Hilang', merah) else const Icon(Icons.chevron_right, color: Colors.grey),
@@ -39,11 +39,11 @@ class _LokasiState extends State<LokasiTab> {
   @override
   Widget build(BuildContext c) {
     final data = c.watch<AppState>().lokasi;
-    final floors = (data.map((e) => e.lantai).toSet().toList()..sort());
-    final f = lantai ?? (floors.isEmpty ? 1 : floors.first);
+    const floors = [1, 2];
+    final f = lantai ?? floors.first;
     final hasil = q.isEmpty ? null : data.where((e) => e.nomor.toLowerCase().contains(q.toLowerCase())).toList();
     final zona = <String, List<LokasiNomor>>{};
-    for (final e in data.where((e) => e.lantai == f)) {
+    for (final e in data.where((e) => e.lantaiEfektif == f)) {
       zona.putIfAbsent(e.zona, () => []).add(e);
     }
     return ListView(padding: const EdgeInsets.all(16), children: [
@@ -99,7 +99,7 @@ class DetailScreen extends StatelessWidget {
                 decoration: BoxDecoration(gradient: heroGrad, borderRadius: BorderRadius.circular(24)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(e.nomor, style: const TextStyle(color: Colors.white, fontSize: 44, fontWeight: FontWeight.bold)),
-                  Text('Lantai ${e.lantai} • ${e.zona}', style: const TextStyle(color: Colors.white, fontSize: 16)),
+                  Text('Lantai ${e.lantaiEfektif} • ${e.zona}', style: const TextStyle(color: Colors.white, fontSize: 16)),
                   const SizedBox(height: 12),
                   Pil(e.tidakTerdeteksi ? 'Tidak terdeteksi' : 'Terdeteksi', e.tidakTerdeteksi ? Colors.orange.shade200 : Colors.green.shade200),
                   const SizedBox(height: 8),
